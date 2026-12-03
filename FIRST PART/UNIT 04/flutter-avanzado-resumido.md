@@ -397,15 +397,491 @@ class CounterText extends ConsumerWidget {
 > **ACTIVIDAD:** Haz una aplicación con dos ventanas. En una haz que se conecte a la API healthys con la que hemos trabajado y que puedas escribir en un textfield el endpoint al que queremos conectarnos. Si escribes un endpoint incorrecto, que devuelva error. Si escribes un endpoint correcto, que guarde la información. Dicha información se verá en la otra ventana. Usa AsyncNotifier.
 
 ----
+https://bettercoding.dev/drift-sqlite-database-flutter/ 
 
 # PERSISTENCIA
 
-### 4.1 Uso de shared_preferences
+## 1. Diferentes métodos de persistencia
 
-### 4.2 Uso de flutter_secure_storage
+Existen varios métodos para garantizar la persistencia de datos en flutter. Por un lado, si queremos guardar datos sencillos podemos usar `shared_preferences` y `flutter_secure_storage`, en función de si queremos encriptación o no. Por otro lado, podemos usar bases de datos locales, integradas en la aplicación, a través de paquetes como `drift`. Por último, podemos usar bases de datos en la nube a través de servicios como `supabase`.
 
-## 5. Bases de datos locales con Drift
+En cualquier caso, para comenzar a emplear cualquiera de estos mecanismos deberemos instalar las dependencias necesarias. En este documento trabajaremos con `Drift`, pero, a continuación, un enlace a los tutoriales de los otros métodos comentados:
 
-## 6. Drift, repositorios y Riverpod
+- [Cómo usar `shared_preferences`.](https://pub.dev/packages/shared_preferences)
+- [Cómo usar `flutter_secure_storage`.](https://pub.dev/packages/flutter_secure_storage)
+- [Cómo usar `supabase` en flutter](https://supabase.com/docs/guides/getting-started/quickstarts/flutter). 
 
-## 7. Bases de datos en la nube con Supabase
+> **ACTIVIDAD:** Realiza el tutorial quickstart de supabase en un proyecto aparte.
+
+## 2. Bases de datos locales con Drift
+
+### 2.1 Preparación del proyecto y descarga de las dependencias
+
+Drift es una de las formas que tenemos para gestionar la persistencia de datos en Flutter. Funciona sobre una base de datos SQLite, que se integra en la aplicación de forma local.
+
+Para poder usar Drift y combinarla con la potencia de Riverpod, vamos a necesitar integrar en el paquete las dependencias `drift`, `drift_flutter`, `drift_dev` y `build_runner`, además de `riverpod` y `freezed`. Podemos instalarlas con el siguiente comando:
+
+```sh
+flutter pub add drift drift_flutter flutter_riverpod freezed_annotation json_annotation riverpod_annotation dev:build_runner dev:riverpod_generator dev:freezed dev:json_serializable dev:drift_dev
+```
+
+`drift` delega mucho su funcionamiento en la generación de código. Cada vez que cambiemos algo que ataña a `drift`, debemos reconstruir las clases generadas con el siguiente comando de `dart`:
+
+```sh
+dart run build_runner watch --delete-conflicting-outputs    
+```
+
+Para que `drift` funcione, necesitamos crear el esquema de la base de datos, la base de datos en sí misma y los repositorios mediante los cuales podemos manipular los datos. Típicamente, los archivos referentes a la base de datos se almacenan en una subcarpeta `/database/`.
+
+Además, si queremos que nos funcione en el navegador, necesitamos descargar dos archivos y colocarlos en la carpeta `/web`: [`sqlite3.wasm`](https://github.com/simolus3/sqlite3.dart/releases) y [`drift_worker.js`](https://github.com/simolus3/drift/releases). Son archivos en web assembly y javascript respectivamente que permiten la gestión de bases de datos en proyectos web.
+
+> **NOTA:** En la web los datos se guardan dentro del propio navegador, no en un archivo. Si el usuario borra los datos del sitio, se pierden. Además, según las funciones que soporte cada navegador, Drift elige automáticamente la forma de almacenamiento más adecuada.
+
+## 2.2 Creación de las tablas
+
+Antes de poder hacer nada con nuestra base de datos, debemos crear las tablas y la aplicación de base de datos. Después, debemos generar el código para poder seguir trabajando con los repositorios que se generen automáticamente.
+
+Lo primero es importar los paquetes de `drift` necesarios:
+
+```dart
+import 'package:drift/drift.dart';
+import 'package:drift_flutter/drift_flutter.dart';
+
+// Esta indicación sirve para notificar que este archivo se genera automáticamente.
+part 'app_database.g.dart';
+
+// Creación de la tabla
+class Cakes extends Table {
+  IntColumn get id => integer().autoIncrement()();
+  TextColumn get name => text()();
+  IntColumn get yummyness => integer()();
+}
+```
+Una tabla en `drift` es una clase que extiende la clase `Table`. Usa sus propios tipos de datos de columna. En este caso, los datos se están creando mediante anotaciones get.
+
+```dart
+IntColumn get id => integer().autoIncrement()();
+```
+Creamos la id, que se asigna automáticamente como clave primaria. Le decimos que es un entero y que es autoincremental.
+
+```dart
+TextColumn get name => text()();
+IntColumn get yummyness => integer()();
+```
+Aquí creamos el resto de atributos de la entidad Cake.
+
+## 2.3 Creación de la aplicación de base de datos
+En el mismo archivo (o separando las tablas de la base de datos) podemos crear la clase de la aplicación de base de datos. Esta clase la debemos crear en dos pasos, uno preliminar para facilitar la generación de código y luego el que añada los servicios que queremos usar. Esto es así porque necesitamos generar los repositorios de forma automática antes de poder usarlos en los servicios.
+
+Así que, para empezar, creamos lo referente a la propia base de datos:
+
+```dart
+@DriftDatabase(tables: [Cakes])
+class AppDatabase extends _$AppDatabase {
+  AppDatabase() : super(driftDatabase(
+    name: 'app_database',
+    web: DriftWebOptions(
+              sqlite3Wasm: Uri.parse('sqlite3.wasm'),
+              driftWorker: Uri.parse('drift_worker.js'),
+            ),
+  ));
+  @override
+  int get schemaVersion => 1;
+```
+
+La anotación `@DriftDatabase` sirve para indicarle qué tablas se deben generar en la base de datos. La base de datos extenderá de la clase _$AppDatabase, que todavía no existe porque se generará después en el archivo `app_database.g.dart`.
+
+En el constructor, debemos indicar como mínimo el nombre de la base de datos, pero además podemos añadir las opciones para trabajar en modo web, como está en el ejemplo.
+
+Por último, podemos indicar el número de versión del esquema, que deberíamos actualizar conforma hagamos cambios, para poder volver atrás si fuera necesario.
+
+Una vez hecho esto, generamos los archivos necesarios mediante el comando visto anteriormente:
+
+```sh
+dart run build_runner build --delete-conflicting-outputs
+```
+
+Esto crea la clase `_$AppDatabase` y la clase `Cake` (a partir de `Cakes`).
+
+`--delete-conflicting-outputs` borra archivos generados antiguos que pudieran dar problemas.
+
+También se puede ejecutar el siguiente comando si se busca que la base de datos se regenere cada vez que se guarda:
+
+```sh
+dart run build_runner watch --delete-conflicting-outputs
+```
+
+**Es necesario ejecutar estos comandos cada vez que se cambie una tabla.**
+
+## 2.4 Operaciones CRUD
+
+Ahora ya podemos usar los repositorios y, por tanto, realizar las operaciones CRUD contra la base de datos (**C**reate, **R**ead, **U**pdate y **D**elete).
+
+`Drift` incluye los managers, que nos permiten realizarlas de forma sencilla. Así pues, modificamos la clase `AppDatabase` y añadimos las operaciones como métodos:
+
+```dart
+//operaciones CRUD
+  Future<void> addCake(String name, int yummyness) {
+    return managers.cakes.create(
+      (item) => item(name: name, yummyness: yummyness),
+    );
+  }
+
+  Stream<List<Cake>> watchCakes() {
+    return managers.cakes.watch();
+  }
+
+  Future<void> updateCake(int id, int yummyness) {
+    return managers.cakes
+        .filter((f) => f.id.equals(id))
+        .update((item) => item(yummyness: Value(yummyness)));
+  }
+  Future<void> deleteCake(int id){
+    return managers.cakes
+      .filter((f)=>f.id.equals(id))
+      .delete();
+  }
+```
+Aquí aparece un nuevo concepto, `Stream`. Un `Stream` es como una lista de `Futures`. Almacena cero, uno o muchos datos de un tipo, y es infinita. Un Future, en cambio, una vez alcanza un dato, ya ha cumplido su cometido. Por eso, en la consulta watch (equivalente a Read) necesitamos un Stream, porque es algo que cambiará en un futuro. 
+
+Stream significa `flujo`, y hace alusión a las corrientes de los ríos, que renuevan el agua constantemente. Además, igual que el río, sigue corriendo incluso aunque no lo observemos directamente. Es decir, funciona de forma asíncrona.
+
+Los `Streams` se pueden escuchar. De momento, vamos a verlos en funcionamiento con la base de datos, sin entrar mucho en materia.
+
+## 2.5 Conexión de la base de datos con la interfaz de usuario
+
+Para observar una base de datos, vamos a crear una aplicación sencilla de tipo `Stateful` para que, cada vez que haya un cambio en la base de datos se pueda observar y se refleje en la interfaz. Obviamente, puedes usar otros métodos como `Riverpod` para tales efectos.
+
+A continuación, el código comentado con explicaciones de cada línea, para verlo en contexto:
+
+```dart
+/* Importamos los paquetes necesarios, es decir, material y donde tenemos la base de datos */
+import 'package:flutter/material.dart';
+import 'database/app_database.dart';
+
+/* Creamos el main, como ya sabemos */
+void main() {
+  runApp(const MaterialApp(home: CakesPage()));
+}
+
+/*La clase principal de la aplicación de pastelitos*/
+class CakesPage extends StatefulWidget {
+  const CakesPage({super.key});
+
+  @override
+  State<CakesPage> createState() => _CakesPageState();
+}
+
+//Clase del estado
+class _CakesPageState extends State<CakesPage> {
+  // Creamos una sola instancia de la base de datos para toda la pantalla.
+  final AppDatabase db = AppDatabase();
+
+  //El método dispose sirve para liberar memoria cuando se cierre la ventana
+  @override
+  void dispose() {
+    db.close(); // Cerramos la conexión al salir
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(title: const Text('Mis tartas')),
+      /*El siguiente botón nos permite añadir pasteles con el método que habíamos
+      definido en AppDatabase. Como la aplicación es muy rudimentaria, siempre se añaden igual.*/
+
+      floatingActionButton: FloatingActionButton(
+        //accedemos al método de AppDatabase
+        onPressed: () => db.addCake('Tarta de queso', 5),
+        child: const Icon(Icons.add),
+      ),
+      /*
+      En el body creamos un Stream con StreamBuilder que observe (READ) los pastelitos.
+      Como son Streams, pero se construyen sobre la marcha, hay que usar el wrapper
+      StreamBuilder
+      */
+      body: StreamBuilder<List<Cake>>(
+        //El stream de origen, en este caso el resultado de observar los pastelitos.
+        stream: db.watchCakes(),
+
+        //igual que en los futures, snapshot es el resultado de la observación. Será una "lista".
+        builder: (context, snapshot) {
+          final cakes = snapshot.data ?? [];
+
+          //un caso que se verá mientras la observación sea vacía.
+          if (cakes.isEmpty) {
+            return const Center(child: Text('Pulsa + para añadir una tarta'));
+          }
+        //usamos el widget ListView, que lo construimos a partir de su método builder 
+        /*
+        Un ListView es una especie de Lista, pero en su representación visual. Aunque conceptualmente sea lo mismo que una lista, el hecho de tener que añadir la representación visual hace que se requiera un Widget específico para gestionarla bien.
+        */ 
+          return ListView.builder(
+            //el tamaño de la lista observada
+            itemCount: cakes.length,
+            /*
+            Constructor de cada uno de los elementos de la lista.
+            Va recorriendo todos los elementos de la lista con el parámetro `index`
+            */
+            itemBuilder: (context, index) {
+              //El tipo de dato asumido será Cakes
+              final cake = cakes[index];
+              return ListTile(
+                title: Text(cake.name),
+                subtitle: Text('Puntuación: ${cake.yummyness}'),
+                trailing: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    IconButton(
+                      icon: const Icon(Icons.star),
+                      onPressed: () => db.updateCake(
+                        cake.id,
+                        (cake.yummyness % 5) + 1,
+                      ),
+                    ),
+                    IconButton(
+                      icon: const Icon(Icons.delete),
+                      onPressed: () => db.deleteCake(cake.id),
+                    ),
+                  ],
+                ),
+              );
+            },
+          );
+        },
+      ),
+    );
+  }
+}
+```
+Ahora podemos ejecutar el programa y tendremos nuestra base de datos persistente.
+
+Sin embargo, en modo web tenemos otra pequeña pega y es que, cada vez que se ejecuta, flutter crea un perfil temporal y al cerrar la aplicación lo borra. Esto hace que haya una base de datos distinta cada vez. Para subsanarlo, si quieres probarlo en web, tenemos que crearlo como servidor web:
+
+```sh
+flutter run -d web-server --web-port=5000
+```
+Si el puerto está ocupado, prueba hasta que encuentres un puerto libre. Una vez lanzado, podemos abrir cualquier navegador y conectarnos a la aplicación con la dirección `localhost`, `:` y el puerto que hayamos escogido, en este caso:
+
+```web
+http://localhost:50000/
+```
+> **ACTIVIDAD:** Crea una aplicación con dos ventanas, una para observar la lista de elementos y otra para añadir o editar nuevos elementos.
+> 
+> - Debes almacenar información sobre componentes de ordenador. Su tipo (memoria, procesador, etc), su descripción (procesador arm64, 64GB de ram, etc), su marca, su año de fabricación y su coste en euros.
+> - En la primera pantalla muestra los elementos actuales, con la opción de borrarlos o editarlos. Añade un botón para crear elementos nuevos, que nos lleve a la otra pantalla.
+> - En la segunda pantalla, permite añadir un nuevo elemento.
+> - Esta segunda pantalla también debe servir para la edición. Puedes elegir crear una tercera igual o bien reutilizar la de creación (más profesional), teniendo en cuenta la `id` del elemento a editar.
+>
+> Prueba la aplicación en modo web, en modo escritorio y en modo móvil.
+
+## 2.6 Profundizando en el conocimiento de `Drift`
+
+Hasta aquí, hemos rozado la superficie, pero `drift` es una herramienta muy potente. A continuación, un pequeño resumen generado parcialmente con `Claude` de los aspectos a tener en cuenta a la hora de crear bases de datos con drift.
+
+### 2.6.1 Tipos de anotación
+
+Vamos a ver las anotaciones más usuales, usadas por build_runner para generar código:
+
+
+| Anotación | Dónde se pone | Qué hace |
+|---|---|---|
+| `@DriftDatabase(tables: [...])` | Sobre la clase de la base de datos | Marca la clase como base de datos y lista sus tablas. También acepta `daos:` (grupos de consultas) y `views:` (vistas). |
+| `@DataClassName('Nombre')` | Sobre una tabla | Cambia el nombre de la clase de datos generada. Por defecto, `Cakes` genera `Cake`, y `Categories` genera `Category`. Útil si el nombre automático no te gusta o choca con otra clase. |
+| `@UseRowClass(MiClase)` | Sobre una tabla | Usa tu propia clase (por ejemplo, una con Freezed) en lugar de la generada. Es lo que hace el artículo original con `@UseRowClass(Cake)`. |
+| `@TableIndex(name: 'x', columns: {#col})` | Sobre una tabla | Crea un **índice** en una o más columnas para que las búsquedas por ellas sean más rápidas. |
+| `@DriftAccessor(tables: [...])` | Sobre un DAO | Marca una clase como DAO, que agrupa las consultas de unas tablas en un archivo aparte. Se registra en `@DriftDatabase(daos: [...])`. |
+| `@DriftView(name: 'x')` | Sobre una vista | Define una **vista**, una consulta guardada con nombre que se comporta como una tabla de solo lectura. |
+
+Los DAO son una forma de organizar el código cuando la base de datos crece. De momento, no los vamos a ver.
+
+### 2.6.2 Tipos de columna
+
+Cada tipo tiene dos partes: la clase del *getter* (`IntColumn`...) y el *constructor* que se llama (`integer()`...).
+
+| Columna | Constructor | Tipo en Dart | Para qué sirve |
+|---|---|---|---|
+| `IntColumn` | `integer()` | `int` | Números enteros: ids, cantidades, puntuaciones. |
+| `TextColumn` | `text()` | `String` | Cualquier texto. |
+| `BoolColumn` | `boolean()` | `bool` | Verdadero/falso. SQLite lo guarda como 0 o 1. |
+| `DateTimeColumn` | `dateTime()` | `DateTime` | Fechas y horas. |
+| `RealColumn` | `real()` | `double` | Números decimales. |
+| `BlobColumn` | `blob()` | `Uint8List` | Datos binarios (por ejemplo, una imagen pequeña). |
+| `Int64Column` | `int64()` | `BigInt` | Enteros muy grandes. Solo hace falta si compilas para web y necesitas más precisión que la de `int`. |
+
+
+```dart
+class Products extends Table {
+  IntColumn get id => integer().autoIncrement()();
+  TextColumn get name => text()();
+  RealColumn get price => real()();
+  BoolColumn get inStock => boolean()();
+  DateTimeColumn get createdAt => dateTime()();
+}
+```
+
+### 2.6.3 Modificadores de columna
+
+Se encadenan entre el constructor y el `()` final. Sirven para añadir las restricciones (`constraints`) que generalmente empleamos al construir las bases de datos.
+
+| Modificador | Qué hace |
+|---|---|
+| `autoIncrement()` | La base de datos asigna el valor sola (1, 2, 3...) y la columna pasa a ser clave primaria. Solo para enteros. |
+| `nullable()` | Permite que la columna esté vacía (`null`). **Por defecto, todas las columnas son obligatorias.** |
+| `withDefault(Constant(x))` | Valor por defecto **a nivel de base de datos**, si no se indica ninguno al insertar. |
+| `clientDefault(() => x)` | Valor por defecto calculado **en Dart** al insertar. Útil para valores dinámicos. |
+| `unique()` | Impide valores repetidos en esa columna (un email, por ejemplo). |
+| `withLength(min: 1, max: 50)` | Limita la longitud de un texto. Se comprueba al insertar. |
+| `references(Tabla, #columna)` | Crea una **clave foránea**: enlaza esta columna con otra tabla, y así se relacionan. |
+| `named('nombre')` | Cambia el nombre real de la columna en SQLite (por defecto se convierte a `snake_case`). |
+| `check(expresión)` | Añade una condición que los valores deben cumplir. |
+| `map(convertidor)` | Aplica un `TypeConverter` para guardar tipos propios (ver sección 5). |
+
+
+```dart
+class Tasks extends Table {
+  IntColumn get id => integer().autoIncrement()();
+  TextColumn get title => text().withLength(min: 1, max: 100)();
+  TextColumn get notes => text().nullable()();
+  BoolColumn get done => boolean().withDefault(const Constant(false))();
+  DateTimeColumn get createdAt => dateTime().withDefault(currentDateAndTime)();
+  IntColumn get categoryId => integer().references(Categories, #id)();
+}
+```
+
+`currentDateAndTime` es una constante de Drift que usa la fecha y hora del momento de la inserción.
+
+## 2.6.4. Enumeraciones
+
+Para guardar un `enum` de Dart, Drift ofrece dos formas:
+
+| Constructor | Cómo lo guarda |
+|---|---|
+| `intEnum<MiEnum>()` | Guarda la **posición** del valor (0, 1, 2...). |
+| `textEnum<MiEnum>()` | Guarda el **nombre** del valor (`'pending'`, `'done'`). |
+
+```dart
+enum Status { pending, inProgress, done }
+
+class Tasks extends Table {
+  IntColumn get id => integer().autoIncrement()();
+  TextColumn get status => textEnum<Status>()();
+}
+```
+
+Es preferible **`textEnum`** ya que, con `intEnum`, si más adelante se reordenan o se inserta un valor en medio del enum, los datos antiguos pasan a significar otra cosa. Con `textEnum` eso no ocurre.
+
+## 2.6.5. Sobrescrituras dentro de la tabla
+
+Además de columnas, se pueden redefinir comportamientos de toda la tabla:
+
+| Sobrescritura | Qué hace |
+|---|---|
+| `Set<Column> get primaryKey` | Define una **clave primaria compuesta** por varias columnas, en lugar de un único `id`. |
+| `List<Set<Column>> get uniqueKeys` | Define combinaciones de columnas que no pueden repetirse juntas. |
+| `String get tableName` | Cambia el nombre real de la tabla en SQLite. |
+
+```dart
+class Enrollments extends Table {
+  IntColumn get studentId => integer()();
+  IntColumn get courseId => integer()();
+
+  @override
+  Set<Column> get primaryKey => {studentId, courseId};
+}
+```
+
+### 2.6.6. Tipos útiles que no son columnas
+
+Aparecen constantemente al hacer consultas:
+
+| Tipo | Qué es |
+|---|---|
+| `Value<T>` | Envuelve un valor para decir "pon exactamente esto". Es lo que se usa en el `update`: `Value(yummyness)`. Sirve para distinguir "no tocar este campo" de "ponerlo a este valor". |
+| `Value.absent()` | Indica explícitamente que no se toca el campo. |
+| `Constant(x)` | Un valor fijo dentro de una expresión SQL, como en `withDefault`. |
+| `XxxCompanion` | Clase generada automáticamente (por ejemplo, `CakesCompanion`) para insertar o actualizar filas usando la API clásica en vez de los managers. |
+| `TypeConverter<Dart, Sql>` | Convierte un tipo propio (una lista, un objeto) a algo que SQLite entienda, por ejemplo texto en JSON. Se aplica con `.map(...)`. |
+
+**Ejemplo con `Companion`:**
+
+```dart
+// Insertar con la API clásica (alternativa a managers)
+await into(cakes).insert(
+  CakesCompanion.insert(name: 'Brownie', yummyness: 4),
+);
+```
+
+`CakesCompanion.insert(...)` **exige** los campos obligatorios, mientras que `CakesCompanion(...)` los deja todos opcionales (útil para actualizaciones parciales).
+
+## 2.7 Mapeo relacional en Drift
+
+Hasta ahora, hemos visto como usar `drift` para tablas únicas, pero lo cierto es que podemos relacionar unas tablas con otras. `drift` no es un ORM completo, como sí lo puede ser `Hibernate` (el usado en Java Spring), pero sí permite una aproximación.
+
+El primer paso, es declarar la relación. Por ejemplo, aquí:
+
+```dart
+class Categories extends Table {
+  IntColumn get id => integer().autoIncrement()();
+  TextColumn get name => text()();
+}
+
+class Tasks extends Table {
+  IntColumn get id => integer().autoIncrement()();
+  TextColumn get title => text()();
+  IntColumn get category => integer().references(Categories, #id)();
+}
+```
+
+Una tarea (TASK) solo tiene una categoría (CATEGORY), pero una categoría puede tener muchas tablas. Usamos `references` para construir la referencia, tal y como haríamos en el modelo relacional o en SQL con `foreign key references`.
+
+Hecho esto, podemos hacer ya referencias cruzadas como aquí:
+```dart
+final tareas = await managers.tasks
+    .filter((f) => f.category.name.equals('Trabajo'))
+    .get();
+```
+
+Como podemos ver, el manager de tasks puede entrar en la tabla category y filtrar por su columna `name`.
+
+Sin embargo, las claves foráneas no se aplican por defecto en SQLite. Para que la base de datos impida, por ejemplo, borrar una categoría que aún tiene tareas, hay que activarlas explícitamente en la base de datos (`app_database.dart`):
+
+```dart
+@override
+MigrationStrategy get migration => MigrationStrategy(
+      beforeOpen: (details) async {
+        await customStatement('PRAGMA foreign_keys = ON');
+      },
+    );
+```
+`PRAGMA foreign_keys = ON` es un comando de SQLite que activa la comprobación. Sin él, references es solo documentación.
+
+> **ACTIVIDAD DE AMPLIACIÓN (+1 punto al RA):** 
+> Crea una aplicación con las siguientes características
+> 
+> - Una página índice para elegir cada una de las entidades.
+> - Una tabla de filtros que te permita buscar con algunos criterios (que tenga cruzamiento de tablas con claves foráneas).
+> - Una página por cada entidad, que liste cada una de ellas, te permita borrarlas, editarlas o añadir nuevas. Para añadir o editar una entidad, debe aparecer una página extra, preferiblemente un diálogo, con los campos necesarios.
+> - Una página para las consultas que se mencionan más adelante
+> 
+> Tenemos la base de datos de una revista. En la revista se guardan los autores (nif único, nombre, edad, teléfono y salario mensual), los artículos (nombre, descripción, fecha de publicación, contenido en texto), las categorías de artículos(nombre, descripción) y los números de la revista(título, fecha de lanzamiento).
+> 
+> Un artículo ser individual o colaborativo. Si es individual, está escrito por un autor. Si es colaborativo, puede estar escrito por varios autores. Los autores pueden escribir muchos artículos o ninguno.
+> 
+> Los artículos tienen una categoría, pero las categorías pueden tener muchos artículos (aunque puede haber categorías sin artículos).
+> 
+> Un número de una revista contiene varios artículos.
+> 
+> Necesitamos comprobar que los teléfonos sean correctos, que los salarios sean números mayores que el salario mínimo interprofesional (1200, por simplificar) y que ningún atributo de las entidades esté vacío.
+> 
+> Debemos poder consultar la siguiente información:
+- Artículos en los que un autor ha participado.
+- Artículos pertenecientes a una categoría.
+- Autores que han participado en un número concreto.
+> 
+> Inserta la información necesaria para poder hacer estas comprobaciones.
+> 
+> Puedes modificar cualquier cosa de la aplicación que creas conveniente, siempre que respetes el objetivo (probar las claves ajenas, la consulta de datos, etc.)
+> 
+> **Documenta el proceso de creación de la aplicación.**
