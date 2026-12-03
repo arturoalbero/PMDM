@@ -1,7 +1,3 @@
-Aquí tienes el documento definitivo en Markdown, consolidando todas las correcciones y añadidos de la conversación: firmas actualizadas, parámetros posicionales y `required` marcados, `spacing` en `Row`/`Column`, y las secciones de widgets base y Riverpod.
-
----
-
 # **Widgets útiles — referencia de constructores Flutter**
 
 ## **1. Aplicación y estructura principal**
