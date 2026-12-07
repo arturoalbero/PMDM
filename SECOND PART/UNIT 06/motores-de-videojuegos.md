@@ -1,4 +1,12 @@
-# **Motores de videojuegos**
+# Motores de videojuegos
+
+## Programación orientada a componentes
+
+La mayoría de motores de videojuegos emplean, en mayor o menor medida, una filosofía de programación llamada Programación orientada a componentes.
+
+Cada componente dispone de una serie de funcionalidades cerradas y los diferentes objetos programados lo que hacen es implementar diversos componentes en función de lo que tienen que hacer. De esta forma, se puede reutilizar código y facilitar el desarrollo.
+
+Algunos motores, como Unity o Unreal, lo usan directamente y emplean la nomenclatura (objetos y componentes), mientras que otros lo emplean de forma más laxa, como Godot, en la que todos los objetos (nodos, en su nomenclatura propia) son o pueden ser componentes al mismo tiempo.
 
 ## **Motores accesibles al público general**
 
@@ -111,7 +119,7 @@ Unity emplea C# como lenguaje de programación principal. A diferencia de Unreal
 
 Una de sus mayores ventajas es su capacidad multiplataforma. Permite desarrollar un videojuego y adaptarlo a multitud de dispositivos y sistemas operativos sin tener que reconstruir todo el proyecto desde cero. Además, cuenta con una comunidad enorme, una documentación muy extensa y una tienda de recursos llamada Asset Store, donde se pueden adquirir o descargar modelos, animaciones, herramientas y otros elementos para los proyectos.
 
-Unity también tuvo cierta polémica con su modelo de licencias en 2023, cuando anunció una tarifa basada en las instalaciones de los videojuegos. Sin embargo, esa tarifa fue cancelada en septiembre de 2024. Actualmente dispone de diferentes planes de suscripción, incluido uno gratuito con determinadas limitaciones.&#x20;
+Unity también tuvo cierta polémica con su modelo de licencias en 2023, cuando anunció una tarifa basada en las instalaciones de los videojuegos, de forma retroactiva. Muchos desarrolladores abandonaron el motor y otros, como Godot Engine, salieron muy beneficiados entre el sector de desarrolladores aficionados, que empezaron a usarlo en detrimento de Unity. Sin embargo, esa tarifa fue cancelada en septiembre de 2024. Actualmente dispone de diferentes planes de suscripción, incluido uno gratuito con determinadas limitaciones.&#x20;
 
 ### **GameMaker**
 
@@ -243,14 +251,186 @@ El motor se hizo especialmente conocido gracias a videojuegos como *Rayman Origi
 UbiArt Framework fue una herramienta muy interesante para el desarrollo de videojuegos 2D, pero Ubisoft terminó orientando sus esfuerzos tecnológicos hacia otros motores, como Anvil y Snowdrop. No obstante, sigue siendo un ejemplo bastante representativo de cómo un motor puede diseñarse específicamente para potenciar una determinada filosofía artística y de desarrollo.&#x20;
 
 
+# Implantación de los seis motores accesibles para el público general
+*Más cosas de IA*
 
-Nintendo Everything+1
+Si comparamos estos seis motores, encontramos una diferencia bastante grande entre ellos. **Unreal Engine y Unity dominan el desarrollo profesional, Godot está creciendo especialmente entre desarrolladores independientes y los otros tres ocupan nichos más específicos.**
+
+Pero hay algo importante: el motor más utilizado no es necesariamente el que produce los juegos con más ventas. Unity, por ejemplo, tiene una presencia enorme en cantidad de juegos pequeños, mientras que Unreal tiene mucho peso en producciones de mayor presupuesto.
+
+Voy a comparar su implantación en tres ámbitos: industria profesional, desarrollo indie y uso entre aficionados.
+
+## **1. Uso de los motores en la industria**
+
+Una referencia interesante es la encuesta *The State of Game Development 2025*, de JetBrains, que diferencia entre estudios AAA, estudios medianos e independientes y aficionados.
+
+Estos son sus resultados:
+
+| Motor         | Estudios AAA | Indie/medianos | Aficionados |
+| ------------- | ------------ | -------------- | ----------- |
+| Unity         | 64 %         | 63 %           | 57 %        |
+| Unreal Engine | 55 %         | 38 %           | 28 %        |
+| Godot         | 19 %         | 18 %           | 31 %        |
+| CryEngine     | 8 %          | 3 %            | 0 %         |
+| GameMaker     | 7 %          | 3 %            | 5 %         |
+| RPG Maker     | 6 %          | 3 %            | 5 %         |
+
+Fuente: JetBrains, State of Game Development 2025. Son porcentajes de uso declarado de tecnologías, no cuotas de mercado exclusivas; pueden existir usuarios de varios motores.&#x20;
 
 
 
 
 
+Hay varias cosas interesantes:
+
+- **Unity** es extraordinariamente transversal. Está muy implantado en estudios profesionales y también entre aficionados.
+- **Unreal Engine** tiene una presencia especialmente fuerte en estudios grandes, aunque también es bastante utilizado por desarrolladores independientes.
+- **Godot** destaca entre aficionados y pequeños desarrolladores. Su penetración entre aficionados supera incluso a la de Unreal.
+- **CryEngine** tiene una presencia reducida y bastante especializada.
+- **GameMaker y RPG Maker** tienen comunidades relativamente pequeñas en comparación con los dos grandes, pero siguen siendo herramientas conocidas y utilizadas.
+
+## **2. ¿Qué motores se utilizan para publicar juegos?**
+
+Aquí cambia bastante la perspectiva.
+
+El informe *The Big Game Engine Report 2025*, de Video Game Insights, estudió más de 13.000 juegos de Steam.
+
+Para los lanzamientos de 2024, estimó esta distribución:
+
+![alt text](image.png)
+
+Esto nos permite extraer algunas conclusiones:
+
+- Unity produce una cantidad enorme de juegos publicados.
+- Unreal tiene una cuota de lanzamientos inferior, pero sus juegos suelen tener presupuestos y expectativas comerciales mayores.
+- Godot está consiguiendo una presencia cada vez más visible.
+- GameMaker mantiene una presencia apreciable en el desarrollo 2D.
+- RPG Maker y CryEngine tienen una presencia menor en este conjunto de datos.
+
+Hay otro dato especialmente interesante: si medimos las ventas en lugar del número de juegos, Unreal y los motores propietarios ganan mucho peso. En el informe, Unreal representa aproximadamente el 31 % de las unidades vendidas en 2024, frente al 26 % de Unity.&#x20;
+
+## **3. Situación actual de cada motor**
 
 
+**1. Unreal Engine**
+![Pine Forest Pack | Fab](https://images.openai.com/static-rsc-4/V5NXMFnUo8X1rGU4gDq5SrE9cCoa7EQXSBRx8uH4O_ATIriM_2eN1VN-t0fFwr5R5aEp9nTk8lsSTG05b8_j-kbEosn-Cp75va_sYYKEIILJGO0Dt9cBDfQaqh146-aGC0Ea3xnzE_CZQiKVQhJokJ2hTfx8W24DJT7UqgxzzjI?purpose=inline)
 
+**Muy alta implantación**
+
+Especialmente fuerte en AAA, juegos 3D de gran calidad gráfica, shooters, simulación y producciones de alto presupuesto. También se utiliza en cine y visualización arquitectónica.
+
+
+**2. Unity**
+![Graphics and rendering tips from Survival Kids](https://images.openai.com/static-rsc-4/vvgQ481k5MTUkqwBzxrYerG9LQV6TUYHZRDhhpfs560Q6Jvwij8vLkdQePnkZdM7IdiVIy6qRDcMD6DrVk1JdX-jhi7snu1IpC4BVjOSCutRb2iI_YmzP6Iz-2pfe-67PmcdxR2bnMjeIsR5DvcMYOZRVyDuMLNZfirEH5BUyUo?purpose=inline)
+
+**Muy alta implantación**
+
+Muy extendido en móviles, juegos 2D, 3D indie, realidad virtual y realidad aumentada. Es uno de los motores más versátiles y con mayor ecosistema de desarrolladores.
+
+
+**3. Godot**
+![Godot 4.6: What changes for you | GDQuest Library](https://images.openai.com/static-rsc-4/4TfgF6z_P-d7OOYYbYWuZQsTRIKgdbnT3g-CK3ceW8FIYblxKGIe5Gw8go2OIFNFynyZR8hzqxlQL-AO72-gP6yqYyJU1FnD_5Pe2orL68x0mjD7--ajE9CD8MZs1qI9xNRUeJVTUIi_NCTZ5_s6juybamZksl4L2ctyNo3kfZA?purpose=inline)
+
+**En crecimiento**
+
+Muy popular en el entorno indie y de código abierto. Destaca en 2D, proyectos pequeños y medianos, prototipos y juegos 3D de alcance moderado.
+
+
+**4. CryEngine**
+![CRYENGINE | News: Crytek Announces the Arrival of the New CRYENGINE®](https://images.openai.com/static-rsc-4/BZ8OUxTxjD6MW8A9P1Vv3JUJmoff-VKEHK0decON6PqGLA3NHTtY3QBYSsC5qPS6rgZbJgpVFPMLiRxCwbkeIxCJ80oWTbQfqbL5bLFnJdoUwiXacvoMuaz_gnErFu6dWTQDua4ktXw21OpW0YVYYMfUA1B3W8eyoCLJvl5hYGg?purpose=inline)
+
+**Uso reducido**
+
+Conocido por sus capacidades gráficas y su legado tecnológico, pero con un ecosistema de desarrolladores y una adopción comercial mucho menores que Unity y Unreal.
+
+
+**5. GameMaker**
+![GameMaker is launching GMRT, a new modern runtime with source access | GamingOnLinux](https://images.openai.com/static-rsc-4/SG91ir44yVF-5BSkmVknbKn8MXcsMbR5u_TnfZhx32i4LxUOchoF9CvVk4KhxdDot9USqvupkcyNvElUPnYLrlWUlE6MrMC0F_QIEdTIAPovuAU8uO8zO5GKvBdnvygp6m61VzPp5EV27M0xzMAERjkKX5l3ProJBrcEiiukl3g?purpose=inline)
+
+**Nicho consolidado**
+
+Tiene una presencia importante en el desarrollo 2D, especialmente en plataformas, juegos pixel art y proyectos indie. Su relevancia es mayor de lo que sugieren las cifras generales de la industria.
+
+
+**6. RPG Maker**
+![Save 30% on RPG Maker MV - Weird and Creepy Monsters Pack on Steam](https://images.openai.com/static-rsc-4/ziPDItr0DtfciUU1sFZ8G5Wdl2xx_-pBMV-WywJrS374oYdkWZF5YJnY2A2RE2vlsQBI1Ft-Io0WnPWFgdpFnDppul13ZGe2XYdUVU_RD1IwuYntS3TfD6KY70vj5gijzLlTCxZGlsd1oCQFFckQXV09Bc5NCRSPsyd7ynQtakg?purpose=inline)
+
+**Nicho especializado**
+
+Tiene una comunidad muy concreta y consolidada, dedicada principalmente a RPG por turnos, aventuras narrativas y juegos de estética JRPG. Su cuota general es pequeña, pero tiene una identidad muy reconocible.
+
+## **4. ¿Está cambiando el panorama?**
+
+Sí. Y aquí merece la pena mirar la encuesta GDC 2026, que pregunta por el motor principal utilizado por los desarrolladores.
+
+| Motor              | Uso como motor principal |
+| ------------------ | ------------------------ |
+| Unreal Engine      | 42 %                     |
+| Unity              | 30 %                     |
+| Motores propios    | 19 %                     |
+| Otras herramientas | 5 %                      |
+| No especificado    | 3 %                      |
+
+Godot aparece con una presencia creciente, especialmente entre los nuevos estudios independientes: alcanza el 11 % en ese segmento.&#x20;
+
+Esto apunta a dos tendencias:
+
+1. Unreal está ganando terreno en el desarrollo profesional de mayor presupuesto.
+2. Godot está consolidándose como una alternativa real para desarrolladores independientes, especialmente por ser gratuito, abierto y sin dependencia de un proveedor comercial.
+
+## **5. Mi clasificación general**
+
+Si tuviera que ordenar los seis motores según su implantación global, teniendo en cuenta industria, desarrolladores independientes, comunidad y juegos publicados, los situaría así:
+
+| Posición | Motor         | Implantación              |
+| -------- | ------------- | ------------------------- |
+| 1        | Unity         | Muy alta                  |
+| 2        | Unreal Engine | Muy alta                  |
+| 3        | Godot         | Alta y creciente          |
+| 4        | GameMaker     | Media, especializada      |
+| 5        | RPG Maker     | Media-baja, especializada |
+| 6        | CryEngine     | Baja                      |
+
+Esta última clasificación es orientativa, no una cuota de mercado calculada. GameMaker y RPG Maker, por ejemplo, tienen comunidades especializadas que no quedan bien representadas por las encuestas generales.
+
+**Mi conclusión:** si hablamos de aprender un motor con relevancia en el mercado laboral, Unity y Unreal son los dos grandes referentes. Si hablamos de desarrollo independiente y de un ecosistema abierto en crecimiento, Godot merece muchísima atención. GameMaker y RPG Maker siguen teniendo sentido cuando se trabaja dentro de sus respectivos nichos.
+
+Una última distinción importante: **popularidad, capacidad técnica y oportunidades comerciales son tres cosas diferentes**. No elegiría necesariamente el motor más utilizado para desarrollar un juego; elegiría el que mejor se adapte al tipo de juego que se quiere producir.
+
+
+# Vídeos recomendados sobre motores de videojuegos
+
+- [Sobre Fox Engine](https://www.youtube.com/watch?v=aB5qxp6SPPQ)
+- [Sobre Luminous Engine](https://www.youtube.com/watch?v=wWBQckTix4A)
+- [Sobre Decima Engine](https://www.youtube.com/watch?v=4ZSB4gOU6v8)
+- [Sobre RE Engine](https://www.youtube.com/watch?v=MKDpbswEALs)
+- [Sobre UbiArt](https://www.youtube.com/watch?v=mkDTF_WrMi0)
+- [Sobre CryEngine](https://www.youtube.com/watch?v=AGNz-ytoP3g)
+- [Decompilación, recompilació y ports](https://www.youtube.com/watch?v=lpOEhtoc3DY)
+-  [Sobre la dificultad de programar para Nintendo 64](https://www.youtube.com/watch?v=gRslfM-MOOw)
+
+> **ACTIVIDAD 1:** Infórmate sobre las características de los motores mencionados en el documento, especialmente los 6 accesibles para el público general (Requisitos mínimos, y un resumen de la información de este documento)
+
+> **ACTIVIDAD 2:** Infórmate sobre cómo desarrolla los juegos Nintendo, por ejemplo *The Legend of Zelda: Ocarina of Time* (2026) y *StarFox* (2026). Son motores propietarios sin nombre, pero puedes sacar información de entrevistas a desarrolladores.
+
+> **ACTIVIDAD 3:** Elige uno de los 5 motores accesibles que no vamos a trabajar (UNREAL, UNITY, CRYENGINE, RPG MAKER -no recomendado- y GAMEMAKER) y realiza un pequeño *quickstart tutorial*. Documenta el proceso, empezando por la búsqueda del tutorial de *quickstart*. Adjunta además un pequeño vídeo del proyecto funcionando. 
+>
+>**Un tutorial de *quickstart* no te debería llevar más de 1 hora, busca uno corto**
+
+# Preguntas tipo para el examen
+
+- ¿Qué es el sistema Blueprint y en qué motor se emplea?
+- ¿Qué es el sistema de nodos y en qué motor se emplea?
+- ¿Qué es aproximadamente la programación orientada a componentes?
+- ¿Qué coste tiene el motor Unreal Engine para el usuario?
+- ¿Qué tipo de licencia tiene el motor Godot Engine?
+- ¿Qué motor se usa en el juego Horizon Zero Dawn?
+- Menciona un juego hecho con FOX Engine y otro con REDEngine.
+- ¿Qué motores usan principalmente las compañías Ubisoft y Capcom?
+- ¿Cuál es la versión que usa Square Enix de qué motor para la mayoría de sus juegos modernos?
+- ¿Qué pasó con Luminous Engine?
+- ¿En qué motor se hizo el juego Undertale y el juego Hyper Light Drifter?
+- ¿Qué es Verse?
+- ¿Qué pasó con Unity en 2023 y cómo influyó eso en Godot Engine?
+- ¿Qué motor de entre estos tienen una menor implantación entre aficionados? Unreal Engine, Unity, Godot, CryEngine, RPG Maker, Gamemaker.
 
