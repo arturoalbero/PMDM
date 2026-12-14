@@ -32,20 +32,46 @@ Unreal Engine tiene un sistema de licencia, similar al de la mayoría de los mot
 
 Unreal Engine dispone de dos formas de trabajar compatibles entre sí. Por un lado, se puede programar en C++. Por el otro, se puede emplear un sistema de programación visual llamado Blueprint, con plantillas que tienen código C++ encapsulado y que se pueden conectar mediante cables, lo que elimina la barrera psicológica del no-programador. Sin embargo, si creas usando Blueprints, al contrario de lo que dicen muchos "influencer", sí estás programando. No estás "codigueando", pero sí estás trabajando con la lógica de la programación, que es la mayor dificultad y lo que realmente es programar (opinión personal, pero totalmente cierta si la piensas).
 
+Unreal Engine empezó como un motor dedicado para los juegos Unreal y Unreal Tournament, en 1998 el primero, de los cuales hereda el nombre. Con Unreal Engine 2, el uso del motor se empezó a generalizar para shooters, como ***Bioshock***, aunque también sirvió para otros géneros como en el caso del juego de ***Harry Potter and the prisoner of Azkaban***.
+
+La versión 3 empezó a usarse de forma mucho más generalizada, también en algunos juegos 2D como los ***Assassin's Creed Chronciles***. La saga de ***Batman Arkham*** se desarrolló con este motor, así como los primeros ***Borderlands***, ***DmC***, ***Injustice: Gods among us***, ***Life is Strange*** o la trilogía ***Mass Effect***. Su popularidad se hizo inmensa.
+
+La versión 4 cuenta con los primeros juegos HD-2D de Square Enix, como ***Octopath Traveler***, así como con los remakes de ***Final Fantasy VII*** (***Remake***, ***Rebirth*** y ***Revelations***, que sale en 2027). Es uno de los motores más extendidos y pobló gran parte del catálogo de PS4, Xbox One y Nintendo Switch.
+
+La versión 5 es todavía más popular, aunque ha dado pie a diversas controversias derivadas, principalmente, de su accesibilidad. Se acusa al motor de estar poco optimizado, cuando realmente lo que ocurre es que ahora es más accesible que nunca y, por lo tanto, más desarrollos (y menos optimizados) aparecen. El primer juego hecho con este motor fue Fortnite, y cuenta con títulos tan diversos como ***Clairobscure: Expedition 33***, ***Metal Gear Solid Delta: Snake Eater***, ***Hell is Us***,***Elliot and the Millenium Tales*** etc. Además, Unreal Engine 5 ha desbancado, en cierta manera, la hegemonía que ostentaba Unity en los desarrolladores independientes.
+
+Unreal Engine se ha usado no solo para videojuegos, sino también para películas y series, como por ejemplo ***The Mandalorian***.
+
 
 ### **Unity**
 
 - **Desarrollador:** Unity Technologies.
 - **Juegos:** *Hollow Knight*, *Cuphead*, *Planet of Lana*
 
-[**Unity**](https://unity.com/es) es
+[**Unity**](https://unity.com/es) es uno de los motores de videojuegos más populares del mercado y uno de los principales competidores de Unreal Engine. Apareció por primera vez en 2005 y, actualmente, va por su versión 6. Su principal característica es su versatilidad: permite desarrollar videojuegos tanto en 2D como en 3D, y está especialmente extendido entre los estudios independientes y los equipos de desarrollo de tamaño medio. También se utiliza en aplicaciones de realidad virtual, realidad aumentada y simulaciones.
+
+Unity emplea C# como lenguaje de programación principal. A diferencia de Unreal Engine, no dispone de un sistema de programación visual integrado equivalente a Blueprint de forma nativa en su flujo de trabajo tradicional, aunque existen herramientas visuales como Unity Visual Scripting. Su editor permite organizar los videojuegos mediante escenas y GameObjects. Los GameObjects son los elementos básicos de cualquier proyecto y pueden incorporar distintos componentes que determinan su comportamiento, como sistemas de físicas, renderizado, colisiones o scripts personalizados.
+
+Una de sus mayores ventajas es su capacidad multiplataforma. Permite desarrollar un videojuego y adaptarlo a multitud de dispositivos y sistemas operativos sin tener que reconstruir todo el proyecto desde cero. Además, cuenta con una comunidad enorme, una documentación muy extensa y una tienda de recursos llamada Asset Store, donde se pueden adquirir o descargar modelos, animaciones, herramientas y otros elementos para los proyectos.
+
+Unity también tuvo cierta polémica con su modelo de licencias en 2023, cuando anunció una tarifa basada en las instalaciones de los videojuegos, de forma retroactiva. Muchos desarrolladores abandonaron el motor y otros, como Godot Engine, salieron muy beneficiados entre el sector de desarrolladores aficionados, que empezaron a usarlo en detrimento de Unity. Sin embargo, esa tarifa fue cancelada en septiembre de 2024. Actualmente dispone de diferentes planes de suscripción, incluido uno gratuito con determinadas limitaciones.
+
+Los juegos más populares desarrollados con Unity son ***Hollow Knight***, ***Hollow Knight: Silksong*** y ***Cuphead***. Otros títulos son ***Pokémon GO***, ***Ori and the Blind Forest***, ***Among Us***..
 
 ### **GameMaker**
 
 - **Desarrollador:** YoYo Games.
 - **Juegos:** *Undertale*, *Hotline Miami*.
 
-[**Gamemaker**](https://gamemaker.io/es) es
+[**GameMaker**](https://gamemaker.io/es) es un motor de videojuegos especializado principalmente en el desarrollo de videojuegos en 2D. Es especialmente popular entre desarrolladores independientes y principiantes, ya que permite crear videojuegos completos sin necesidad de tener conocimientos avanzados de programación. Además es gratuito, pagando una licencia solo si el juego se va a distribuir comercialmente (como Unreal Engine).
+
+Su filosofía de trabajo se basa en los objetos, los eventos y las acciones. Los objetos representan los elementos que aparecen en el videojuego y pueden tener asociados diferentes eventos, como la creación, la colisión con otros objetos o la pulsación de una tecla. A cada evento se le asigna un comportamiento determinado, lo que permite construir la lógica del videojuego de manera bastante intuitiva.
+
+GameMaker dispone de su propio lenguaje de programación, llamado GML (GameMaker Language), que permite desarrollar comportamientos complejos mediante código. También incorpora GML Visual, un sistema de programación visual basado en bloques que permite construir la lógica del videojuego sin escribir código directamente. Ambas modalidades son compatibles entre sí.
+
+Aunque no está pensado para competir con Unreal Engine o Unity en el desarrollo de grandes producciones tridimensionales, es una herramienta muy potente para videojuegos bidimensionales. Su facilidad de uso y su rapidez de desarrollo lo han convertido en uno de los motores más conocidos dentro de la escena independiente.
+
+Gamemaker fue publicado por primera vez en 2004, pero en 1999 se conocía como Animo. En 2012 se lanzó la versión Gamemaker Studio que ampliaba la capacidad multiplataforma del motor. Algunos de los juegos más famosos son ***Hotline Miami***, ***Spelunky***, ***Undertale*** o ***Hyper Light Drifter***.
 
 ### **RPG Maker**
 
@@ -53,98 +79,6 @@ Unreal Engine dispone de dos formas de trabajar compatibles entre sí. Por un la
 - **Juegos:** *OMORI*, *To the Moon*.
 
 [**RPG Maker**](https://www.rpgmakerweb.com/) es un motor de videojuegos especializado en crear RPGs en 2D al estilo de 8 bits y 16 bits, que lleva dando guerra desde que yo era adolescente (la antigüedad).
-
-### **CryEngine**
-
-- **Desarrollador:** Crytek.
-- **Juegos:** *Crysis*, *Hunt: Showdown*, *Kingdom Come: Deliverance II*
-
-[**CryEngine**](https://www.cryengine.com/) es
-
-
-## **Motores de uso propietario**
-
-### **RE Engine**
-
-- **Desarrollador:** Capcom.
-- **Juegos:** *Resident Evil 4 Remake*, *Devil May Cry 5*, *Onimusha: Way of the sword*
-
-[**RE Engine**](https://www.capcom.co.jp/ir/english/data/oar/2025/re-engine.html) es
-
-### **UBISOFT's ANVIL y Snowdrop**
-
-- **Desarrollador:** Ubisoft.
-- **Juegos:** *Assassin's Creed Valhalla*, *Rainbow Six Siege*.
-
-[**Ubisoft's Anvil**](https://www.ubisoft.com/en-us/company/how-we-make-games/technology) es
-
-### **Decima**
-
-- **Desarrollador:** Guerrilla Games (Sony).
-- **Juegos:** *Horizon Zero Dawn*, *Death Stranding*.
-
-[**DECIMA**](https://www.guerrilla-games.com/decima) es
-
-### **REDengine** (a punto de entrar en desuso)
-
-- **Desarrollador:** CD Projekt RED.
-- **Juegos:** *The Witcher 3: Wild Hunt*, *Cyberpunk 2077*.
-
-
-## **Motores en desuso**
-
-### **FOX Engine**
-
-- **Desarrollador:** Kojima Productions / Konami.
-- **Juegos:** *Metal Gear Solid V: The Phantom Pain*, *PES 2015*.
-
-### **Luminous Engine**
-
-- **Desarrollador:** Square Enix.
-- **Juegos:** *Final Fantasy XV*, *Forspoken*.
-
-### **UbiArt Framework**
-
-- **Desarrollador:** Ubisoft.
-- **Juegos:** *Rayman Legends*, *Child of Light*.
-
-
---- cosas de IA
-
-### **Unity**
-
-[**Unity**](https://unity.com/es?utm_source=chatgpt.com) es uno de los motores de videojuegos más populares del mercado y uno de los principales competidores de Unreal Engine. Su principal característica es su versatilidad: permite desarrollar videojuegos tanto en 2D como en 3D, y está especialmente extendido entre los estudios independientes y los equipos de desarrollo de tamaño medio. También se utiliza en aplicaciones de realidad virtual, realidad aumentada y simulaciones.
-
-Unity emplea C# como lenguaje de programación principal. A diferencia de Unreal Engine, no dispone de un sistema de programación visual integrado equivalente a Blueprint de forma nativa en su flujo de trabajo tradicional, aunque existen herramientas visuales como Unity Visual Scripting. Su editor permite organizar los videojuegos mediante escenas y GameObjects. Los GameObjects son los elementos básicos de cualquier proyecto y pueden incorporar distintos componentes que determinan su comportamiento, como sistemas de físicas, renderizado, colisiones o scripts personalizados.
-
-Una de sus mayores ventajas es su capacidad multiplataforma. Permite desarrollar un videojuego y adaptarlo a multitud de dispositivos y sistemas operativos sin tener que reconstruir todo el proyecto desde cero. Además, cuenta con una comunidad enorme, una documentación muy extensa y una tienda de recursos llamada Asset Store, donde se pueden adquirir o descargar modelos, animaciones, herramientas y otros elementos para los proyectos.
-
-Unity también tuvo cierta polémica con su modelo de licencias en 2023, cuando anunció una tarifa basada en las instalaciones de los videojuegos, de forma retroactiva. Muchos desarrolladores abandonaron el motor y otros, como Godot Engine, salieron muy beneficiados entre el sector de desarrolladores aficionados, que empezaron a usarlo en detrimento de Unity. Sin embargo, esa tarifa fue cancelada en septiembre de 2024. Actualmente dispone de diferentes planes de suscripción, incluido uno gratuito con determinadas limitaciones.&#x20;
-
-### **GameMaker**
-
-[**GameMaker**](https://gamemaker.io/es?utm_source=chatgpt.com) es un motor de videojuegos especializado principalmente en el desarrollo de videojuegos en 2D. Es especialmente popular entre desarrolladores independientes y principiantes, ya que permite crear videojuegos completos sin necesidad de tener conocimientos avanzados de programación.
-
-Su filosofía de trabajo se basa en los objetos, los eventos y las acciones. Los objetos representan los elementos que aparecen en el videojuego y pueden tener asociados diferentes eventos, como la creación, la colisión con otros objetos o la pulsación de una tecla. A cada evento se le asigna un comportamiento determinado, lo que permite construir la lógica del videojuego de manera bastante intuitiva.
-
-GameMaker dispone de su propio lenguaje de programación, llamado GML (GameMaker Language), que permite desarrollar comportamientos complejos mediante código. También incorpora GML Visual, un sistema de programación visual basado en bloques que permite construir la lógica del videojuego sin escribir código directamente. Ambas modalidades son compatibles entre sí.&#x20;
-
-Aunque no está pensado para competir con Unreal Engine o Unity en el desarrollo de grandes producciones tridimensionales, es una herramienta muy potente para videojuegos bidimensionales. Su facilidad de uso y su rapidez de desarrollo lo han convertido en uno de los motores más conocidos dentro de la escena independiente.
-
-### **CryEngine**
-
-[**CryEngine**](https://www.cryengine.com/?utm_source=chatgpt.com) es un motor de videojuegos desarrollado por Crytek, inicialmente creado para aprovechar las posibilidades gráficas de los ordenadores de altas prestaciones. Es especialmente conocido por su capacidad para representar entornos tridimensionales de gran calidad visual, con sistemas avanzados de iluminación, materiales, vegetación y representación de escenarios naturales.
-
-Su principal herramienta de desarrollo es Sandbox, un editor visual que permite construir y modificar escenarios en tiempo real. Una de sus características más interesantes es que podemos observar los cambios directamente en el entorno de trabajo sin necesidad de compilar constantemente el videojuego. Esto facilita enormemente el diseño de niveles y la experimentación con los elementos del escenario.&#x20;
-
-
-Al igual que Unreal Engine, CryEngine permite trabajar mediante programación en C++ y dispone de herramientas visuales para construir diferentes comportamientos y sistemas. Sin embargo, su principal atractivo sigue siendo su apartado gráfico y su capacidad para desarrollar mundos tridimensionales detallados.
-
-Su modelo de licencia es gratuito para comenzar a desarrollar, pero aplica una regalía del 5 % sobre los ingresos brutos anuales de cada proyecto que superen los primeros 5.000 dólares.&#x20;
-
-### **RPG Maker**
-
-[**RPG Maker**](https://www.rpgmakerweb.com/?utm_source=chatgpt.com) es un motor de videojuegos especializado en crear RPGs en 2D al estilo de 8 bits y 16 bits, que lleva dando guerra desde que yo era adolescente (la antigüedad).
 
 Aunque existen muchas versiones diferentes, todas comparten una misma filosofía de desarrollo: permitir que cualquier persona pueda crear un RPG sin necesidad de tener conocimientos avanzados de programación. Para ello, el motor proporciona herramientas específicas para diseñar mapas, crear personajes, configurar enemigos, establecer sistemas de combate, gestionar inventarios y construir diálogos y misiones.
 
@@ -163,96 +97,129 @@ A lo largo de su historia han aparecido numerosas versiones, cada una con sus pr
 
 Una de las grandes ventajas de RPG Maker es que permite centrarse en el diseño del videojuego sin tener que desarrollar desde cero sistemas tan complejos como los combates, los inventarios o la gestión de personajes. Sin embargo, también tiene una limitación importante: está muy orientado a los RPG tradicionales. Aunque mediante plugins, scripts y modificaciones podemos crear experiencias bastante diferentes, no es la herramienta más adecuada para desarrollar videojuegos de acción, plataformas o experiencias tridimensionales.
 
-A pesar de estas limitaciones, RPG Maker ha tenido una enorme importancia en el desarrollo independiente. Su facilidad de uso ha permitido que muchos desarrolladores publiquen sus primeros videojuegos y que algunos proyectos terminen convirtiéndose en producciones comerciales de gran éxito. Algunos ejemplos conocidos son *To the Moon*, *OMORI* e *Ib*.&#x20;
+A pesar de estas limitaciones, RPG Maker ha tenido una enorme importancia en el desarrollo independiente. No está pensado para crear juegos comerciales completos (es más bien como un juego en sí mismo), pero su facilidad de uso ha permitido que muchos desarrolladores publiquen sus primeros videojuegos y que algunos proyectos terminen convirtiéndose en producciones comerciales de gran éxito. Algunos ejemplos conocidos son *To the Moon*, *OMORI* e *Ib*.
+
+### **CryEngine**
+
+- **Desarrollador:** Crytek.
+- **Juegos:** *Crysis*, *Hunt: Showdown*, *Kingdom Come: Deliverance II*
+
+
+[**CryEngine**](https://www.cryengine.com/) es un motor de videojuegos desarrollado por Crytek, inicialmente creado para aprovechar las posibilidades gráficas de los ordenadores de altas prestaciones. Es especialmente conocido por su capacidad para representar entornos tridimensionales de gran calidad visual, con sistemas avanzados de iluminación, materiales, vegetación y representación de escenarios naturales.
+
+Su principal herramienta de desarrollo es Sandbox, un editor visual que permite construir y modificar escenarios en tiempo real. Una de sus características más interesantes es que podemos observar los cambios directamente en el entorno de trabajo sin necesidad de compilar constantemente el videojuego. Esto facilita enormemente el diseño de niveles y la experimentación con los elementos del escenario.
+
+Al igual que Unreal Engine, CryEngine permite trabajar mediante programación en C++ y dispone de herramientas visuales para construir diferentes comportamientos y sistemas. Sin embargo, su principal atractivo sigue siendo su apartado gráfico y su capacidad para desarrollar mundos tridimensionales detallados.
+
+Su modelo de licencia es gratuito para comenzar a desarrollar, pero aplica una regalía del 5 % sobre los ingresos brutos anuales de cada proyecto que superen los primeros 5.000 dólares.
 
 
 ## **Motores de uso propietario**
 
 ### **RE Engine**
 
+- **Desarrollador:** Capcom.
+- **Juegos:** *Resident Evil 4 Remake*, *Devil May Cry 5*, *Onimusha: Way of the sword*
+
 [**RE Engine**](https://www.capcom.co.jp/ir/english/data/oar/2025/re-engine.html?utm_source=chatgpt.com) es un motor de videojuegos desarrollado internamente por Capcom. Su nombre procede de la expresión «Reach for the Moon», que representa la intención de la compañía de superar sus propios límites tecnológicos. Fue desarrollado inicialmente para *Resident Evil 7: Biohazard* y, desde entonces, se ha convertido en la principal herramienta tecnológica de la compañía.
 
-Una de sus características más interesantes es que no está diseñado exclusivamente para un género concreto. Aunque inicialmente destacó por su capacidad para desarrollar videojuegos de terror con un apartado gráfico muy realista, también se utiliza para juegos de lucha, acción y aventuras. Esto permite a Capcom compartir herramientas, recursos y tecnologías entre diferentes equipos de desarrollo.
+Hay que entender un poco la situación de la compañía en ese momento. Aunque ahora Capcom goza de una merecida fama entre los jugadores por la consistencia y calidad de sus títulos, hace 10 años la compañía estaba en plena crisis creativa. Había despedido a parte de sus grandes figuras, como Shinji Mikami, creadores de sagas tan importantes como Resident Evil, Street Fighter o Devil May Cry. Su popularidad había caído en picado e incluso se la conocía como Crapcom, por la irregularidad de sus lanzamientos y su cuestionable calidad.
 
-RE Engine destaca especialmente por sus sistemas de iluminación, materiales, renderizado y animación. También permite trabajar con diferentes plataformas y optimizar los recursos gráficos para cada una de ellas. Al tratarse de una tecnología propia, Capcom puede modificar el motor para adaptarlo a las necesidades concretas de cada videojuego, sin depender de las limitaciones de un motor comercial externo.
+La solución fue este motor. RE Engine se convirtió en la base de todos los lanzamientos de la compañía, con un equipo detrás que adaptaba el motor a las necesidades de cada juego, ampliándolo bajo demanda. De esta forma, poco a poco Capcom fue recuperando la confianza de los jugadores, siendo a día de hoy considerada junto a Nintendo una de las mejores y más fiables compañías. 
 
-Actualmente, Capcom continúa desarrollándolo y ya trabaja en su siguiente evolución tecnológica, denominada REX (RE neXt Engine), que no pretende sustituirlo de golpe, sino incorporar progresivamente nuevas tecnologías.&#x20;
+RE Engine destaca especialmente por sus sistemas de iluminación, materiales, renderizado y animación. También permite trabajar con diferentes plataformas y optimizar los recursos gráficos para cada una de ellas. 
 
+Actualmente, Capcom continúa desarrollándolo y ya trabaja en su siguiente evolución tecnológica, denominada REX (RE neXt Engine), que no pretende sustituirlo de golpe, sino incorporar progresivamente nuevas tecnologías.
+
+Todos los juegos desarrollados con posterioridad a *** Resident Evil 7*** (2017) de Capcom emplean este motor, desde los remakes de ***Resident Evil 2***, 3 y 4 hasta el más nuevo ***Resident Evil Requiem*** o el futuro ***Resident Evil Veronica***. También lo usan ***Onimusha: Way of the Sword***, ***Pragmata***, ***Monster Hunter: Wilds*** o ***Dragon's Dogma 2***. Además, su consistencia y adaptabilidad es vista como casi milagrosa, haciendo posible que los juegos más exigentes funcionen con requisitos modestos o consolas con menor potencia sin que los resultados se resientan.
 
 ### **UBISOFT's ANVIL y Snowdrop**
 
-[**Ubisoft's Anvil**](https://www.ubisoft.com/en-us/company/how-we-make-games/technology?utm_source=chatgpt.com) es uno de los motores de videojuegos propietarios de Ubisoft. Fue desarrollado originalmente para el primer *Assassin's Creed* y ha evolucionado a lo largo de los años para adaptarse a las necesidades de los diferentes equipos de desarrollo de la compañía.
+- **Desarrollador:** Ubisoft.
+- **Juegos:** *Assassin's Creed Valhalla*, *Rainbow Six Siege*.
+
+[**Ubisoft's Anvil**](https://www.ubisoft.com/en-us/company/how-we-make-games/technology?utm_source=chatgpt.com) es uno de los motores de videojuegos propietarios de Ubisoft. Fue desarrollado originalmente para el primer ***Assassin's Creed*** y ha evolucionado a lo largo de los años para adaptarse a las necesidades de los diferentes equipos de desarrollo de la compañía.
 
 Su especialidad es la creación de mundos abiertos tridimensionales, especialmente aquellos que requieren grandes escenarios, sistemas de inteligencia artificial, interacciones entre personajes y multitud de elementos dinámicos. Su arquitectura modular permite adaptar el motor a diferentes tipos de videojuegos, desde aventuras de mundo abierto hasta experiencias multijugador competitivas.
 
-Por otro lado, Snowdrop es otro motor propietario de Ubisoft, desarrollado originalmente por Massive Entertainment para crear *Tom Clancy's The Division*. A diferencia de Anvil, Snowdrop destaca por su filosofía de desarrollo modular, su sistema de nodos y sus herramientas de iteración rápida. Esto permite a los desarrolladores experimentar con diferentes elementos del videojuego y modificar sistemas sin tener que reconstruir constantemente el proyecto.
+Por otro lado, **Snowdrop** es otro motor propietario de Ubisoft, desarrollado originalmente por Massive Entertainment para crear ***Tom Clancy's The Division***. A diferencia de Anvil, Snowdrop destaca por su filosofía de desarrollo modular, su sistema de nodos y sus herramientas de iteración rápida. Esto permite a los desarrolladores experimentar con diferentes elementos del videojuego y modificar sistemas sin tener que reconstruir constantemente el proyecto.
 
-Snowdrop se ha empleado en videojuegos de géneros muy diferentes, como *The Division*, *Mario + Rabbids: Kingdom Battle*, *Avatar: Frontiers of Pandora* y *Star Wars Outlaws*. Ambos motores representan la apuesta de Ubisoft por desarrollar tecnología propia y adaptarla a las necesidades de sus diferentes estudios.&#x20;
-
+Snowdrop se ha empleado en videojuegos de géneros muy diferentes, como ***The Division***, ***Mario + Rabbids: Kingdom Battle***, ***Avatar: Frontiers of Pandora***, ***Star Wars Outlaws*** o el nuevo ***Rayman Legends Retold***. Ambos motores representan la apuesta de Ubisoft por desarrollar tecnología propia y adaptarla a las necesidades de sus diferentes estudios.
 
 
 ### **Decima**
 
-[**DECIMA**](https://www.guerrilla-games.com/decima?utm_source=chatgpt.com) es un motor de videojuegos desarrollado por Guerrilla Games, estudio perteneciente a Sony Interactive Entertainment. Originalmente fue creado para la saga *Killzone*, pero alcanzó una enorme popularidad gracias a *Horizon Zero Dawn* y a su posterior utilización por parte de Kojima Productions para desarrollar *Death Stranding*.
+- **Desarrollador:** Guerrilla Games (Sony).
+- **Juegos:** *Horizon Zero Dawn*, *Death Stranding*.
+
+[**DECIMA**](https://www.guerrilla-games.com/decima?utm_source=chatgpt.com) es un motor de videojuegos desarrollado por Guerrilla Games, estudio perteneciente a Sony Interactive Entertainment. Originalmente fue creado para la saga ***Killzone***, pero alcanzó una enorme popularidad gracias a ***Horizon Zero Dawn*** y a su posterior utilización por parte de Kojima Productions para desarrollar ***Death Stranding***.
 
 Decima está especializado en la creación de grandes entornos tridimensionales, con especial atención a la calidad gráfica, la iluminación y la gestión de grandes cantidades de información. Su tecnología permite representar mundos abiertos muy detallados sin comprometer excesivamente el rendimiento.
 
 Una de sus características más interesantes es su sistema NodeGraph, que permite construir diferentes comportamientos y sistemas mediante nodos conectados entre sí. Esta filosofía facilita que diseñadores y artistas puedan trabajar directamente con elementos como animaciones, lógica de juego, sonido, materiales y efectos sin depender constantemente del equipo de programación.
 
-Además, Decima dispone de herramientas específicas para organizar el trabajo de grandes equipos de desarrollo, incluyendo sistemas de seguimiento, análisis, revisión de contenidos y control de calidad. No es un motor comercial disponible para el público general, sino una tecnología propietaria que Guerrilla comparte y adapta en colaboración con otros estudios, como Kojima Productions.&#x20;
+Además, Decima dispone de herramientas específicas para organizar el trabajo de grandes equipos de desarrollo, incluyendo sistemas de seguimiento, análisis, revisión de contenidos y control de calidad. No es un motor comercial disponible para el público general, sino una tecnología propietaria que Guerrilla comparte y adapta en colaboración con otros estudios, como Kojima Productions.
 
-### **REDengine (a punto de entrar en desuso)**
+### **REDengine** (a punto de entrar en desuso)
 
-REDengine es un motor de videojuegos desarrollado internamente por CD Projekt RED. Fue creado para satisfacer las necesidades específicas de los videojuegos de rol de mundo abierto de la compañía y se utilizó por primera vez en *The Witcher 2: Assassins of Kings*.
+- **Desarrollador:** CD Projekt RED.
+- **Juegos:** *The Witcher 3: Wild Hunt*, *Cyberpunk 2077*.
 
-A lo largo de sus diferentes versiones, REDengine fue incorporando mejoras en sus sistemas de iluminación, renderizado, animación, físicas y gestión de mundos abiertos. Su evolución permitió desarrollar videojuegos cada vez más ambiciosos, hasta alcanzar su versión más avanzada con *Cyberpunk 2077*.
+REDengine es un motor de videojuegos desarrollado internamente por CD Projekt RED. Fue creado para satisfacer las necesidades específicas de los videojuegos de rol de mundo abierto de la compañía y se utilizó por primera vez en ***The Witcher 2: Assassins of Kings***, aunque alcanzó su mayor popularidad con ***The Witcher 3***.
+
+A lo largo de sus diferentes versiones, REDengine fue incorporando mejoras en sus sistemas de iluminación, renderizado, animación, físicas y gestión de mundos abiertos. Su evolución permitió desarrollar videojuegos cada vez más ambiciosos, hasta alcanzar su versión más avanzada con ***Cyberpunk 2077***.
 
 Una de sus principales características es que estaba diseñado para trabajar con mundos abiertos muy complejos, donde es necesario gestionar grandes cantidades de personajes, escenarios, misiones, diálogos y elementos interactivos. Sin embargo, mantener y actualizar un motor propio para cada nueva generación de videojuegos suponía una inversión tecnológica considerable para el estudio.
 
-Por este motivo, en 2022 CD Projekt RED anunció una alianza estratégica con Epic Games para utilizar Unreal Engine 5 en sus futuros proyectos. Esto supone el abandono progresivo de REDengine como tecnología principal de desarrollo, aunque el motor siguió utilizándose para el desarrollo de la expansión *Phantom Liberty* de *Cyberpunk 2077*.&#x20;
-
-
+Por este motivo, en 2022 CD Projekt RED anunció una alianza estratégica con Epic Games para utilizar Unreal Engine 5 en sus futuros proyectos. Esto supone el abandono progresivo de REDengine como tecnología principal de desarrollo, aunque el motor siguió utilizándose para el desarrollo de la expansión ***Phantom Liberty*** de ***Cyberpunk 2077***.
 
 
 ## **Motores en desuso**
 
 ### **FOX Engine**
 
+- **Desarrollador:** Kojima Productions / Konami.
+- **Juegos:** *Metal Gear Solid V: The Phantom Pain*, *PES 2015*.
+
+
 FOX Engine fue un motor de videojuegos desarrollado por Kojima Productions para Konami. Su desarrollo comenzó con la intención de crear una tecnología capaz de desarrollar videojuegos de gran calidad gráfica y, al mismo tiempo, facilitar su adaptación a diferentes plataformas.
 
 Su principal característica era su capacidad para representar escenarios tridimensionales con un alto nivel de detalle y gestionar sistemas complejos de iluminación, físicas y animaciones. También destacaba por permitir modificar los escenarios y observar los resultados prácticamente en tiempo real, lo que facilitaba mucho el trabajo de los diseñadores de niveles.
 
-El motor alcanzó su mayor reconocimiento con *Metal Gear Solid V: The Phantom Pain*, donde demostró su capacidad para gestionar grandes escenarios abiertos, ciclos de día y noche, climatología dinámica y multitud de interacciones entre los personajes y el entorno.
+El motor alcanzó su mayor reconocimiento con ***Metal Gear Solid V: The Phantom Pain***, donde demostró su capacidad para gestionar grandes escenarios abiertos, ciclos de día y noche, climatología dinámica y multitud de interacciones entre los personajes y el entorno.
 
-Sin embargo, tras la salida de Hideo Kojima de Konami, la compañía dejó de utilizar FOX Engine como tecnología principal para sus nuevos videojuegos. La saga *Pro Evolution Soccer* también abandonó progresivamente este motor para adoptar Unreal Engine. Por tanto, aunque fue una tecnología muy avanzada para su época, actualmente se considera un motor en desuso.&#x20;
-
+Sin embargo, tras la salida de Hideo Kojima de Konami, la compañía dejó de utilizar FOX Engine como tecnología principal para sus nuevos videojuegos. La saga ***Pro Evolution Soccer*** también abandonó progresivamente este motor para adoptar Unreal Engine. Por tanto, aunque fue una tecnología muy avanzada para su época, actualmente se considera un motor en desuso.
 
 ### **Luminous Engine**
 
-Luminous Engine es un motor de videojuegos desarrollado por Square Enix y su antiguo estudio Luminous Productions. Fue concebido para aprovechar las posibilidades técnicas de la generación de PlayStation 4 y Xbox One, con especial atención a la iluminación, los materiales y la representación de escenarios tridimensionales de gran calidad.
+- **Desarrollador:** Square Enix.
+- **Juegos:** *Final Fantasy XV*, *Forspoken*.
+
+Luminous Engine es un motor de videojuegos desarrollado por Square Enix y su antiguo estudio Luminous Productions. Fue concebido para aprovechar las posibilidades técnicas de la generación de PlayStation 4 y Xbox One, con especial atención a la iluminación, los materiales y la representación de escenarios tridimensionales de gran calidad. Esto se vio claramente en la demo técnica ***Agni's Philosophy***.
 
 Su principal característica era su enfoque hacia el realismo gráfico. Incorporaba sistemas avanzados de iluminación, simulación de materiales, partículas y renderizado, permitiendo desarrollar entornos muy detallados. También estaba diseñado para aprovechar las capacidades del hardware de PC y videoconsolas de altas prestaciones.
 
-Su primer gran escaparate tecnológico fue *Final Fantasy XV*, un videojuego que sirvió para demostrar las capacidades del motor y que exigió una gran cantidad de trabajo de optimización. Posteriormente, se utilizó en *Forspoken*, que fue uno de sus últimos grandes proyectos.
+Su primer gran escaparate tecnológico fue ***Final Fantasy XV***, un videojuego que sirvió para demostrar las capacidades del motor y que exigió una gran cantidad de trabajo de optimización. Posteriormente, se utilizó en ***Forspoken***, que fue uno de sus últimos grandes proyectos. ***Forspoken*** fue víctima del propio abandono por parte de la compañía, ya que provocó el fracaso obligando al equipo desarrollador a lanzarlo de forma prematura. Además, el juego fue objeto de ridiculización en las redes sociales por una frase suelta y sacada de contexto del personaje protagonista y una gran cantidad de opiniones negativas que se sumaron a la ola. 
 
-En 2023, Square Enix integró Luminous Productions dentro de su estructura principal, poniendo fin a la existencia del estudio como entidad independiente. Aunque esto no significa necesariamente que toda su tecnología desapareciese, Luminous Engine dejó de ser la apuesta principal de la compañía para sus futuros desarrollos.&#x20;
+En 2023, poco después del lanzamiento y fiasco -provocado- de ***Forspoken***, Square Enix integró Luminous Productions dentro de su estructura principal, poniendo fin a la existencia del estudio como entidad independiente. Aunque esto no significa necesariamente que toda su tecnología desapareciese, Luminous Engine dejó de ser la apuesta principal de la compañía para sus futuros desarrollos.
 
-
-
+Curiosamente, con los años más gente ha puesto en valor el juego de ***Forspoken*** y con él los resultados alcanzados por el motor ***Luminous Engine***. Aunque nunca ha llegado a ser considerado una "obra maestra incomprendida", desde luego ya no se considera "el peor juego de la historia", sino un buen juego con mecánicas toscas -que salió a un precio desorbitado y con un arranque de la historia muy flojo-, que pudo haber sido mejor, pero que es divertido si le das una oportunidad para poder ver su mundo abierto.
 
 ### **UbiArt Framework**
 
-UbiArt Framework es un motor de videojuegos desarrollado por Ubisoft, especialmente diseñado para crear videojuegos bidimensionales con una estética artística muy particular. Su principal objetivo era facilitar la creación de videojuegos 2D mediante herramientas que permitiesen integrar ilustraciones, animaciones y elementos visuales directamente en el entorno de juego.
+- **Desarrollador:** Ubisoft.
+- **Juegos:** *Rayman Legends*, *Child of Light*.
 
-Una de sus características más interesantes es su filosofía de trabajo basada en los recursos artísticos. Los diseñadores podían crear ilustraciones y animaciones y posteriormente incorporarlas al videojuego sin necesidad de reconstruir manualmente cada elemento dentro del motor. Esto permitía trabajar con estilos visuales muy elaborados, conservando la apariencia original de las ilustraciones.
+UbiArt Framework es un motor de videojuegos desarrollado por Ubisoft, especialmente diseñado para crear videojuegos bidimensionales con una estética artística muy particular. Su principal objetivo era facilitar la creación de videojuegos 2D mediante herramientas que permitiesen integrar ilustraciones, animaciones y elementos visuales directamente en el entorno de juego. El creador de Rayman, Michel Ancel, estuvo muy implicado en este motor, ya que quería una herramienta para ilustradores, y no solo para informáticos.
+
+De esta forma, una de sus características más interesantes es su filosofía de trabajo basada en los recursos artísticos. Los diseñadores podían crear ilustraciones y animaciones y posteriormente incorporarlas al videojuego sin necesidad de reconstruir manualmente cada elemento dentro del motor. Esto permitía trabajar con estilos visuales muy elaborados, conservando la apariencia original de las ilustraciones.
 
 El motor se hizo especialmente conocido gracias a videojuegos como *Rayman Origins*, *Rayman Legends* y *Child of Light*. Estos títulos destacan por su apartado artístico, sus animaciones fluidas y sus escenarios que parecen ilustraciones animadas.
 
-UbiArt Framework fue una herramienta muy interesante para el desarrollo de videojuegos 2D, pero Ubisoft terminó orientando sus esfuerzos tecnológicos hacia otros motores, como Anvil y Snowdrop. No obstante, sigue siendo un ejemplo bastante representativo de cómo un motor puede diseñarse específicamente para potenciar una determinada filosofía artística y de desarrollo.&#x20;
+UbiArt Framework fue una herramienta muy interesante para el desarrollo de videojuegos 2D, pero Ubisoft terminó orientando sus esfuerzos tecnológicos hacia otros motores, como Anvil y Snowdrop. No obstante, sigue siendo un ejemplo bastante representativo de cómo un motor puede diseñarse específicamente para potenciar una determinada filosofía artística y de desarrollo.
 
 
 # Implantación de los seis motores accesibles para el público general
-*Más cosas de IA*
 
 Si comparamos estos seis motores, encontramos una diferencia bastante grande entre ellos. **Unreal Engine y Unity dominan el desarrollo profesional, Godot está creciendo especialmente entre desarrolladores independientes y los otros tres ocupan nichos más específicos.**
 
@@ -275,13 +242,8 @@ Estos son sus resultados:
 | GameMaker     | 7 %          | 3 %            | 5 %         |
 | RPG Maker     | 6 %          | 3 %            | 5 %         |
 
-Fuente: JetBrains, State of Game Development 2025. Son porcentajes de uso declarado de tecnologías, no cuotas de mercado exclusivas; pueden existir usuarios de varios motores.&#x20;
 
-
-
-
-
-Hay varias cosas interesantes:
+De estos datos se extraen algunas conclusiones interesantes:
 
 - **Unity** es extraordinariamente transversal. Está muy implantado en estudios profesionales y también entre aficionados.
 - **Unreal Engine** tiene una presencia especialmente fuerte en estudios grandes, aunque también es bastante utilizado por desarrolladores independientes.
@@ -291,11 +253,8 @@ Hay varias cosas interesantes:
 
 ## **2. ¿Qué motores se utilizan para publicar juegos?**
 
-Aquí cambia bastante la perspectiva.
 
-El informe *The Big Game Engine Report 2025*, de Video Game Insights, estudió más de 13.000 juegos de Steam.
-
-Para los lanzamientos de 2024, estimó esta distribución:
+El informe *The Big Game Engine Report 2025*, de Video Game Insights, estudió más de 13.000 juegos de Steam. Para los lanzamientos de 2024, estimó esta distribución:
 
 ![alt text](image.png)
 
@@ -307,10 +266,7 @@ Esto nos permite extraer algunas conclusiones:
 - GameMaker mantiene una presencia apreciable en el desarrollo 2D.
 - RPG Maker y CryEngine tienen una presencia menor en este conjunto de datos.
 
-Hay otro dato especialmente interesante: si medimos las ventas en lugar del número de juegos, Unreal y los motores propietarios ganan mucho peso. En el informe, Unreal representa aproximadamente el 31 % de las unidades vendidas en 2024, frente al 26 % de Unity.&#x20;
-
 ## **3. Situación actual de cada motor**
-
 
 **1. Unreal Engine**
 ![Pine Forest Pack | Fab](https://images.openai.com/static-rsc-4/V5NXMFnUo8X1rGU4gDq5SrE9cCoa7EQXSBRx8uH4O_ATIriM_2eN1VN-t0fFwr5R5aEp9nTk8lsSTG05b8_j-kbEosn-Cp75va_sYYKEIILJGO0Dt9cBDfQaqh146-aGC0Ea3xnzE_CZQiKVQhJokJ2hTfx8W24DJT7UqgxzzjI?purpose=inline)
@@ -359,9 +315,9 @@ Tiene una presencia importante en el desarrollo 2D, especialmente en plataformas
 
 Tiene una comunidad muy concreta y consolidada, dedicada principalmente a RPG por turnos, aventuras narrativas y juegos de estética JRPG. Su cuota general es pequeña, pero tiene una identidad muy reconocible.
 
-## **4. ¿Está cambiando el panorama?**
+## **4. Cómo está cambiando el panorama**
 
-Sí. Y aquí merece la pena mirar la encuesta GDC 2026, que pregunta por el motor principal utilizado por los desarrolladores.
+A continuación, la encuesta GDC 2026, que pregunta por el motor principal utilizado por los desarrolladores.
 
 | Motor              | Uso como motor principal |
 | ------------------ | ------------------------ |
@@ -371,32 +327,12 @@ Sí. Y aquí merece la pena mirar la encuesta GDC 2026, que pregunta por el moto
 | Otras herramientas | 5 %                      |
 | No especificado    | 3 %                      |
 
-Godot aparece con una presencia creciente, especialmente entre los nuevos estudios independientes: alcanza el 11 % en ese segmento.&#x20;
+Godot aparece con una presencia creciente, especialmente entre los nuevos estudios independientes: alcanza el 11 % en ese segmento.
 
 Esto apunta a dos tendencias:
 
 1. Unreal está ganando terreno en el desarrollo profesional de mayor presupuesto.
 2. Godot está consolidándose como una alternativa real para desarrolladores independientes, especialmente por ser gratuito, abierto y sin dependencia de un proveedor comercial.
-
-## **5. Mi clasificación general**
-
-Si tuviera que ordenar los seis motores según su implantación global, teniendo en cuenta industria, desarrolladores independientes, comunidad y juegos publicados, los situaría así:
-
-| Posición | Motor         | Implantación              |
-| -------- | ------------- | ------------------------- |
-| 1        | Unity         | Muy alta                  |
-| 2        | Unreal Engine | Muy alta                  |
-| 3        | Godot         | Alta y creciente          |
-| 4        | GameMaker     | Media, especializada      |
-| 5        | RPG Maker     | Media-baja, especializada |
-| 6        | CryEngine     | Baja                      |
-
-Esta última clasificación es orientativa, no una cuota de mercado calculada. GameMaker y RPG Maker, por ejemplo, tienen comunidades especializadas que no quedan bien representadas por las encuestas generales.
-
-**Mi conclusión:** si hablamos de aprender un motor con relevancia en el mercado laboral, Unity y Unreal son los dos grandes referentes. Si hablamos de desarrollo independiente y de un ecosistema abierto en crecimiento, Godot merece muchísima atención. GameMaker y RPG Maker siguen teniendo sentido cuando se trabaja dentro de sus respectivos nichos.
-
-Una última distinción importante: **popularidad, capacidad técnica y oportunidades comerciales son tres cosas diferentes**. No elegiría necesariamente el motor más utilizado para desarrollar un juego; elegiría el que mejor se adapte al tipo de juego que se quiere producir.
-
 
 # Vídeos recomendados sobre motores de videojuegos
 
@@ -409,28 +345,42 @@ Una última distinción importante: **popularidad, capacidad técnica y oportuni
 - [Decompilación, recompilació y ports](https://www.youtube.com/watch?v=lpOEhtoc3DY)
 -  [Sobre la dificultad de programar para Nintendo 64](https://www.youtube.com/watch?v=gRslfM-MOOw)
 
-> **ACTIVIDAD 1:** Infórmate sobre las características de los motores mencionados en el documento, especialmente los 6 accesibles para el público general (Requisitos mínimos, y un resumen de la información de este documento)
+> **ACTIVIDAD 1:** Infórmate sobre cómo desarrolla los juegos Nintendo, por ejemplo *The Legend of Zelda: Ocarina of Time* (2026) y *StarFox* (2026). Son motores propietarios sin nombre, pero puedes sacar información de [**entrevistas a desarrolladores**](https://www.nintendo.com/es-es/Noticias/2026/Noviembre/Pregunta-al-desarrollador-volumen-24-The-Legend-of-Zelda-Ocarina-of-Time-Capitulo-1-3230318.html). ¿Qué mecánica introdujo ***The Legend of Zelda: Ocarina of Time*** en 1998 que todavía sigue siendo muy relevante en la actualidad -en juegos como, por ejemplo, ***Dark Souls***?
 
-> **ACTIVIDAD 2:** Infórmate sobre cómo desarrolla los juegos Nintendo, por ejemplo *The Legend of Zelda: Ocarina of Time* (2026) y *StarFox* (2026). Son motores propietarios sin nombre, pero puedes sacar información de entrevistas a desarrolladores.
-
-> **ACTIVIDAD 3:** Elige uno de los 5 motores accesibles que no vamos a trabajar (UNREAL, UNITY, CRYENGINE, RPG MAKER -no recomendado- y GAMEMAKER) y realiza un pequeño *quickstart tutorial*. Documenta el proceso, empezando por la búsqueda del tutorial de *quickstart*. Adjunta además un pequeño vídeo del proyecto funcionando. 
+> **ACTIVIDAD 2:** Elige uno de los 5 motores accesibles que no vamos a trabajar (UNREAL, UNITY, CRYENGINE, RPG MAKER -no recomendado, por no ser gratuito- y GAMEMAKER) y realiza un pequeño *quickstart tutorial*. Documenta el proceso, empezando por la búsqueda del tutorial de *quickstart*. Adjunta además un pequeño vídeo del proyecto funcionando. 
 >
 >**Un tutorial de *quickstart* no te debería llevar más de 1 hora, busca uno corto**
 
 # Preguntas tipo para el examen
 
-- ¿Qué es el sistema Blueprint y en qué motor se emplea?
-- ¿Qué es el sistema de nodos y en qué motor se emplea?
-- ¿Qué es aproximadamente la programación orientada a componentes?
-- ¿Qué coste tiene el motor Unreal Engine para el usuario?
-- ¿Qué tipo de licencia tiene el motor Godot Engine?
-- ¿Qué motor se usa en el juego Horizon Zero Dawn?
-- Menciona un juego hecho con FOX Engine y otro con REDEngine.
-- ¿Qué motores usan principalmente las compañías Ubisoft y Capcom?
-- ¿Cuál es la versión que usa Square Enix de qué motor para la mayoría de sus juegos modernos?
-- ¿Qué pasó con Luminous Engine?
-- ¿En qué motor se hizo el juego Undertale y el juego Hyper Light Drifter?
-- ¿Qué es Verse?
-- ¿Qué pasó con Unity en 2023 y cómo influyó eso en Godot Engine?
-- ¿Qué motor de entre estos tienen una menor implantación entre aficionados? Unreal Engine, Unity, Godot, CryEngine, RPG Maker, Gamemaker.
+- 1. ¿Qué es el sistema Blueprint y en qué motor se emplea?
+- 2. ¿Qué es el sistema de nodos y en qué motor se emplea?
+- 3. ¿Qué es aproximadamente la programación orientada a componentes?
+- 4. ¿Qué coste tiene el motor Unreal Engine para el usuario?
+- 5. ¿Qué tipo de licencia tiene el motor Godot Engine?
+- 6. ¿Qué motor se usa en el juego *Horizon Zero Dawn*?
+- 7. Menciona un juego hecho con FOX Engine y otro con REDEngine.
+- 8. ¿Qué motores usan principalmente las compañías Ubisoft y Capcom?
+- 9. ¿Cuál es la versión que usa Square Enix de qué motor para la mayoría de sus juegos modernos?
+- 10. ¿Qué pasó con Luminous Engine?
+- 11. ¿En qué motor se hizo el juego Undertale y el juego Hyper Light Drifter?
+- 12. ¿Qué es Verse?
+- 13. ¿Qué pasó con Unity en 2023 y cómo influyó eso en Godot Engine?
+- 14. ¿Qué motor de entre estos tienen una menor implantación entre aficionados? Unreal Engine, Unity, Godot, CryEngine, RPG Maker, Gamemaker.
+- 15. ¿Qué mecánica introdujo ***The Legend of Zelda: Ocarina of Time*** en 1998 que todavía sigue siendo muy relevante en la actualidad -en juegos como, por ejemplo, ***Dark Souls***?
+- 16. ¿De dónde viene el nombre de Unreal Engine?
+- 17. ¿Cuál es la importancia del RE Engine dentro de la empresa Capcom y por qué?
+- 18. ¿Qué motor usa *Undertale*?
+- 19. ¿Por qué CDProjekt RED está abandonando progresivamente el uso de RED Engine?
+- 20. ¿Cuáles son las diferencias más llamativas entre Unreal Engine 5 y el futuro Unreal Engine 6?
+- 21. ¿En qué motor está desarrollado ***Rayman Legends Retold***?
+- 22. ¿A qué se debe la creciente mala fama y las acusaciones de falta de optimización de Unreal Engine en su versión 5?
+- 23. ¿En qué motor está desarrollado *Pragmata*?
+- 24. ¿Cuál era la característica principal que demandaba Michel Ancel para **Ubi Art Framework**?
+- 25. ¿Qué motor dejó de emplearse en qué compañía por la salida de un desarrollador? ¿De qué desarrollador?
+- 26. ¿Qué motor se usa para el juego ***Hollow Knight***?
+- 27. ¿Cuál es el principal uso del motor **ANVIL** de Ubisoft?
+- 28. ¿Cuál es la característica más llamativa de **Cry Engine**?
+- 29. ¿Qué motor de videojuegos se ha utilizado en películas y series de animación?
+- 30. ¿Por qué la comunidad de aficionados considera que el motor RE Engine tiene cualidades casi milagrosas?
 
