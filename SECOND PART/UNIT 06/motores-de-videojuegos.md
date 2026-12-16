@@ -344,6 +344,8 @@ Esto apunta a dos tendencias:
 - [Sobre CryEngine](https://www.youtube.com/watch?v=AGNz-ytoP3g)
 - [Decompilación, recompilació y ports](https://www.youtube.com/watch?v=lpOEhtoc3DY)
 -  [Sobre la dificultad de programar para Nintendo 64](https://www.youtube.com/watch?v=gRslfM-MOOw)
+- [Cómo Snowdrop ayudó a Rayman Legends Retold a cobrar vida -vídeo oficial-](https://www.youtube.com/watch?v=on1U9A8VvqM)
+- [The technologies of Forspoken -oficial-](https://www.youtube.com/watch?v=Bq_eXMA5KqM)
 
 > **ACTIVIDAD 1:** Infórmate sobre cómo desarrolla los juegos Nintendo, por ejemplo *The Legend of Zelda: Ocarina of Time* (2026) y *StarFox* (2026). Son motores propietarios sin nombre, pero puedes sacar información de [**entrevistas a desarrolladores**](https://www.nintendo.com/es-es/Noticias/2026/Noviembre/Pregunta-al-desarrollador-volumen-24-The-Legend-of-Zelda-Ocarina-of-Time-Capitulo-1-3230318.html). ¿Qué mecánica introdujo ***The Legend of Zelda: Ocarina of Time*** en 1998 que todavía sigue siendo muy relevante en la actualidad -en juegos como, por ejemplo, ***Dark Souls***?
 
