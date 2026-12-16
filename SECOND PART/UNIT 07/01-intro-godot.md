@@ -13,6 +13,8 @@
 
 Creación de un juego plataformas sobre un fondo pre-dibujado, sin tocar una línea de código.
 
+**Recomendación:** Usar siempre un nodo neutral, main, como punto de entrada al juego. No es requisito, pero sí es una de las prácticas recomendadas por los desarrolladores. En el nodo main se gestiona el estado del juego. Al nodo main se le añaden como hijos el escenario, los npcs, el personaje, etc. De esta forma, el nodo main podrá cambiar más adelante de nivel con facilidad y manteniendo la continuidad sin sobre cargar el *autoload*.
+
 ### Creación de un CharacterBody
 
 ### División en múltiples escenas
