@@ -19,6 +19,8 @@ Creación de un juego plataformas sobre un fondo pre-dibujado, sin tocar una lí
 
 ### División en múltiples escenas
 
+Cada escena independiente, para evitar acoplamiento en la medida de lo posible.
+
 ### Organización de un proyecto
 
 ## Tipos de Bodies y Collision Shapes
